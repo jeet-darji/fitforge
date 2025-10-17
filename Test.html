@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise Carousels</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Custom styles for carousel buttons */
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-color: #f0ad4e; /* Bright orange for visibility */
+      border-radius: 50%;
+      padding: 10px;
+    }
+
+    .carousel-control-prev:hover .carousel-control-prev-icon,
+    .carousel-control-next:hover .carousel-control-next-icon {
+      background-color: #ff5733; /* Change to red on hover */
+    }
+
+    .carousel-control-prev-icon::after,
+    .carousel-control-next-icon::after {
+      content: ''; /* Remove default arrows */
+    }
+
+    .carousel-control-prev-icon::before {
+      content: '<'; /* Custom left arrow */
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .carousel-control-next-icon::before {
+      content: '>'; /* Custom right arrow */
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    /* Ensure all carousel images are the same size without cropping */
+    .carousel-inner .carousel-item img {
+      width: 100%;
+      height: 300px; /* Set a fixed height for all images */
+      object-fit: contain; /* This ensures the images are not cropped */
+    }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+  
+        /* Background settings */
+        background-image: url('bg1test.png'); /* Replace with your image URL */
+        background-size: cover; /* Ensures the image covers the entire viewport */
+        background-position: center; /* Center the image */
+        background-repeat: no-repeat; /* Prevents repeating */
+        background-attachment: fixed; /* Fixes the image while scrolling */
+      }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row gy-4">
+  
+      <!-- Upper Body Carousel -->
+      <div class="col-md-4">
+        <div class="text-center p-3" style="background: linear-gradient(90deg, #203a43, #2c5364); color: #f0ad4e; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);">
+          <h3 style="font-weight: bold; font-size: 1.5rem; margin: 0;">Upper Body</h3>
+        </div>
+        <div id="upperBodyCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active text-center">
+              <a href="pushups.html" target="_self">
+                <img src="images/pushups.png" class="d-block w-100 rounded" alt="Push Ups">
+              </a>
+              <p>Push Ups</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="shoulderpress.html" target="_self">
+                <img src="images/shoulderpress.png" class="d-block w-100 rounded" alt="Shoulder Press">
+              </a>
+              <p>Shoulder Press</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="triceps.html" target="_self">
+                <img src="images/tricep.png" class="d-block w-100 rounded" alt="Overhead Triceps">
+              </a>
+              <p>Overhead Triceps</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="flys.html" target="_self">
+                <img src="images/Fly.png" class="d-block w-100 rounded" alt="Dumbbell Flys">
+              </a>
+              <p>Dumbbell Flys</p>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#upperBodyCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#upperBodyCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+  
+      <!-- Lower Body Carousel -->
+      <div class="col-md-4">
+        <div class="text-center p-3" style="background: linear-gradient(90deg, #203a43, #2c5364); color: #f0ad4e; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);">
+          <h3 style="font-weight: bold; font-size: 1.5rem; margin: 0;">Lower Body</h3>
+        </div>
+        <div id="lowerBodyCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active text-center">
+              <a href="squats.html" target="_self">
+                <img src="images/squats.png" class="d-block w-100 rounded" alt="Squats">
+              </a>
+              <p>Squats</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="lunges.html" target="_self">
+                <img src="images/lunges.png" class="d-block w-100 rounded" alt="Lunges">
+              </a>
+              <p>Lunges</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="legraises.html" target="_self">
+                <img src="images/legraises.png" class="d-block w-100 rounded" alt="Leg Raises">
+              </a>
+              <p>Leg Raises</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="frogjump.html" target="_self">
+                <img src="images/frogjump.png" class="d-block w-100 rounded" alt="Frog Jump">
+              </a>
+              <p>Frog Jump</p>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#lowerBodyCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#lowerBodyCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+  
+      <!-- Cardio Carousel -->
+      <div class="col-md-4">
+        <div class="text-center p-3" style="background: linear-gradient(90deg, #203a43, #2c5364); color: #f0ad4e; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);">
+          <h3 style="font-weight: bold; font-size: 1.5rem; margin: 0;">Cardio</h3>
+        </div>
+        <div id="cardioCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active text-center">
+              <a href="walk.html" target="_self">
+                <img src="images/walk.png" class="d-block w-100 rounded" alt="Walking">
+              </a>
+              <p>Walking</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="plank.html" target="_self">
+                <img src="images/planks.png" class="d-block w-100 rounded" alt="Plank">
+              </a>
+              <p>Plank</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="crosstrainer.html" target="_self">
+                <img src="images/crosstrainer.png" class="d-block w-100 rounded" alt="Cross Trainer">
+              </a>
+              <p>Cross Trainer</p>
+            </div>
+            <div class="carousel-item text-center">
+              <a href="cruches.html" target="_self">
+                <img src="images/crunches.png" class="d-block w-100 rounded" alt="Crunches">
+              </a>
+              <p>Crunches</p>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#cardioCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#cardioCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(120deg, #1c1c1c, #4e4e4e, #757575);
+            color: #dab6629e;
+        }
+
+        #contact-btn {
+            margin-top: 2rem;
+        }
+
+        #contact-btn{
+            background-color:  #2c5364;
+            color: rgb(234, 224, 188);
+            font-size: 1.2rem;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        #contact-btn:hover {
+            background-color:  #c2872e;
+            transform: scale(1.1);
+        }
+        #hero-section {
+            background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+        }
+        .nav-link {
+            color: #dab6629e;
+        }
+        .nav-link:active{
+            color: #e8d3a39e;
+        }
+        .nav-link:hover {
+            color: #f0ad4e ;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav
+        class="navbar navbar-expand-sm navbar-light sticky-top navbar-dark bg-dark" id="hero-section">
+        <div class="container-fluid ">
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavId"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-brand"><img style="height:50px;width:50px;" src="images/Logo.png" alt=""></div>
+            <div class="collapse navbar-collapse" id="collapsibleNavId">
+                <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link"  href="index.html" aria-current="page">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="AboutUs.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" style="color:#f0ad4e" href="ContactUs.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link"  href="FAQ's.html">FAQ's</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a
+                            class="nav-link dropdown-toggle"
+                            href="#"
+                            id="dropdownId"
+                            data-bs-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            >Dropdown</a>
+                        <div
+                            class="dropdown-menu"
+                            aria-labelledby="dropdownId">
+                            <a class="dropdown-item" href="BMIcalc.html">calculate BMI</a>
+                            <a class="dropdown-item" href="waterintakecalculator.html">Water intake calculator</a>
+                            <a class="dropdown-item" href="calorie_calc.html">Calories calculator</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <form action="#" class="was-validated">
+            <div class="row mb-3">
+                <div class="col-sm-4">
+                    <label for="username" class="form-label">UserName:</label>
+                    <input type="text" class="form-control" id="username" name="username" required placeholder="Enter your name here">
+                    <div class="valid-feedback">Successfully Entered</div>
+                    <div class="invalid-feedback">Please make a proper input</div>
+                </div>
+                <div class="col-sm-4">
+                    <label for="email" class="form-label">EmailId:</label>
+                    <input type="email" class="form-control" id="email" name="email" required placeholder="Enter your email">
+                    <div class="valid-feedback">Successfully Entered</div>
+                    <div class="invalid-feedback">Please make a proper input</div>
+                </div>
+                <div class="col-sm-4">
+                    <label for="contact" class="form-label">Contact:</label>
+                    <input type="number" class="form-control" id="contact" name="contact" required placeholder="Enter your contact number">
+                    <div class="valid-feedback">Successfully Entered</div>
+                    <div class="invalid-feedback">Please make a proper input</div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-12">
+                    <label for="message" class="form-label">Message:</label>
+                    <textarea name="message" id="message" class="form-control" placeholder="Message Here" required></textarea>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4">
+                    <label class="form-label">Gender:</label>
+                    <div class="d-flex">
+                        <div class="form-check me-3">
+                            <input class="form-check-input" type="radio" name="gender" id="male" value="male" checked>
+                            <label class="form-check-label" for="male">Male</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                            <label class="form-check-label" for="female">Female</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <label for="city" class="form-label">City:</label>
+                    <select class="form-select" name="city" id="city" required>
+                        <option value="" disabled selected>Select one</option>
+                        <option value="new-delhi">New Delhi</option>
+                        <option value="istanbul">Istanbul</option>
+                        <option value="ahmedabad">Ahmedabad</option>
+                        <option value="kolkata">Kolkata</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="goa">Goa</option>
+                        <option value="fil-city">Fil City</option>
+                        <option value="jakarta">Jakarta</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a city</div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-check mt-4">
+                        <input class="form-check-input" type="checkbox" id="agree" required>
+                        <label class="form-check-label" for="agree">I Agree</label>
+                        <div class="invalid-feedback">You must agree before submitting</div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" id="contact-btn" style="background-color:#c2872e;" class="btn btn-lg" data-bs-toggle="modal" data-bs-target="#mymodal">Submit</button>
+            <button type="reset" id="contact-btn" style="background-color:#c2872e;" class="btn btn-lg mx-2">Reset</button>
+            <div
+                class="modal fade"
+                id="mymodal"
+                tabindex="-1"
+                role="dialog"
+                aria-labelledby="modalTitleId" 
+                aria-hidden="true"
+            >
+                <div class="modal-dialog modal-dialog-scrollable" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalTitleId">
+                                Are You Sure To Submit
+                            </h5>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close"
+                            ></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis modi quas dolorum quam sed sapiente provident excepturi accusamus, magnam neque quia reprehenderit aliquam laboriosam harum velit voluptas nesciunt, architecto aspernatur. Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti minima non minus, accusantium soluta possimus deleniti, deserunt laudantium perspiciatis nisi omnis, quos molestiae totam quidem alias! Perferendis placeat tenetur numquam! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Labore corporis exercitationem in, numquam ad sit eius iste delectus, mollitia soluta dicta obcaecati odio officiis nihil est ab fuga voluptatum. Non! Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, iste magnam unde ex aliquid quas molestias soluta! Mollitia, illum! Voluptatum repellat ipsum magnam eius tenetur odit sed perferendis ipsa laudantium. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Numquam itaque veritatis, unde molestias quam tenetur rem necessitatibus alias autem maiores laborum dolore veniam id quibusdam ea repellendus aperiam architecto nihil. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis sapiente ratione facilis expedita laudantium similique excepturi inventore earum quas ut. Illum ea nobis accusantium sit eligendi vero exercitationem, doloremque voluptates. Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque quaerat magni quisquam rem fugiat atque consectetur magnam reiciendis, doloremque, qui sunt maiores, excepturi eius voluptate illo fuga aut sequi necessitatibus.</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal"
+                            >
+                                Close
+                            </button>
+                            <button type="button" class="btn btn-primary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>    
+    </div>
+        <!-- Bottom container -->
+<div class="container-fluid mt-5 pt-4" style="background: linear-gradient(90deg, #1c1c1c, #434343); color: #f8f9fa; border-radius: 15px; box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);">
+    <div class="row">
+      <!-- About Us Section -->
+      <div class="col-md-4 mb-4">
+        <h4 class="text-warning">About Us</h4>
+        <p>We are a team of passionate individuals dedicated to helping people achieve their fitness goals. Our mission is to provide top-quality fitness resources and support for every individual at any level.</p>
+      </div>
+  
+      <!-- Achievements Section -->
+      <div class="col-md-4 mb-4">
+        <h4 class="text-warning">Our Achievements</h4>
+        <ul>
+          <li>Successfully helped over 10,000 members reach their fitness goals.</li>
+          <li>Featured in major fitness publications for our innovative approach to training.</li>
+          <li>Partnered with top fitness brands for special offers and collaborations.</li>
+        </ul>
+      </div>
+  
+      <!-- Contact Section -->
+      <div class="col-md-4 mb-4">
+        <h4 class="text-warning">Contact Us</h4>
+        <p>If you have any questions, feel free to reach out to us!</p>
+        <ul>
+          <li><strong>Email:</strong> support@yourcompany.com</li>
+          <li><strong>Phone:</strong> +123 456 7890</li>
+          <li><strong>Address:</strong> 123 Fitness St., Your City, Country</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Optional Footer -->
+  <footer class="text-center py-4" style="background-color: #343a40; color: white;">
+    <p>&copy; 2025 Your Company. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

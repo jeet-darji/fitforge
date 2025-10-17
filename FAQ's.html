@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(120deg, #1c1c1c, #4e4e4e, #757575);
+            color: #fff;
+        }
+        #hero-section {
+            background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+        }
+        #hero-section2 {
+          background: linear-gradient(90deg, #1f1d1c, #080808, #252728);
+          text-align: center;
+          border-radius: 15px;
+          box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+          padding: 1rem;
+      }
+        .nav-link {
+            color: #dab6629e;
+        }
+        .nav-link:active{
+            color: #e8d3a39e;
+        }
+        .nav-link:hover {
+            color: #f0ad4e ;
+        }
+        .icon:hover {
+            color: green;
+            transform: scale(1.2);
+        }
+        .p1:hover{
+          transform: scale(1.04,1.04);
+        }
+        
+      </style>
+</head>
+<body>
+    <nav
+    class="navbar navbar-expand-sm navbar-light sticky-top navbar-dark bg-dark" id="hero-section">
+    <div class="container-fluid ">
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapsibleNavId"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-brand"><img style="height:50px;width:50px;" src="images/Logo.png" alt=""></div>
+        <div class="collapse navbar-collapse" id="collapsibleNavId">
+            <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link"  href="index.html" aria-current="page">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="AboutUs.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"  href="ContactUs.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" style="color:#f0ad4e"   href="FAQ's.html">FAQ's</a>
+              </li>
+                <li class="nav-item dropdown">
+                    <a
+                        class="nav-link dropdown-toggle"
+                        href="#"
+                        id="dropdownId"
+                        data-bs-toggle="dropdown"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        >Dropdown</a>
+                    <div
+                        class="dropdown-menu"
+                        aria-labelledby="dropdownId">
+                        <a class="dropdown-item" href="BMIcalc.html">calculate BMI</a>
+                        <a class="dropdown-item" href="waterintakecalculator.html">Water intake calculator</a>
+                        <a class="dropdown-item" href="calorie_calc.html">Calories calculator</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<section id="hero-section2" >
+  <h1>Stay <span style="color:  #f9a406;">Fit</span>, Stay <span style="color: #f9a406;">Healthy</span></h1>
+  <p>Your journey to fitness starts here.</p>
+  <img class="p1" src="FAQ's.png" style="height:450px;width:75%;border-radius : 2%;" alt="Fitness Hero Image">
+</section>
+
+    <div class="container-fluid">
+        <div class="text-center p-3" style="background: linear-gradient(90deg, #203a43, #2c5364); color:  #f0ad4e; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);">
+          <h2 style="font-weight: bold; font-size: 2rem; margin: 0;"><i class="icon bi bi-alarm" style="color: red; font-size: 24px; cursor: pointer;" onmouseover="this.style.color='pink';"
+            onmouseout="this.style.color='red';" aria-label="Alarm"> </i>Frequently Asked Questions (FAQs)</h2>
+        </div>
+      
+        <div class="accordion mt-4 container" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="faqOne">
+                  <button class="accordion-button bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <span style="font-size : 25px;">
+                        What are the main benefits of exercising regularly?
+                    </span>
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="faqOne" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Regular exercise improves cardiovascular health, boosts energy levels, strengthens muscles, and enhances mental health by reducing stress and anxiety.
+                  </div>
+                </div>
+              </div>
+      
+          <!-- FAQ 2 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqTwo">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                <span style="font-size : 25px;">How often should I exercise to see results?</span>
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Ideally, aim for at least 3-5 days a week of moderate to intense exercise. Consistency over time is key to achieving sustainable results.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 3 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqThree">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                <span style="font-size : 25px;">What type of exercise is best for weight loss?</span>
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="faqThree" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                A combination of cardio exercises (like running, cycling, or swimming) and strength training is most effective for weight loss as it boosts metabolism and builds muscle.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 4 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqFour">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                <span style="font-size : 25px;">
+                    How do I prevent injuries while exercising?
+                </span>
+              </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="faqFour" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Proper warm-up and cool-down routines, using correct form, and gradually increasing intensity will help prevent injuries. Listening to your body is also crucial.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 5 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqFive">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                <span style="font-size : 25px;">
+                    Can I exercise if I have a medical condition?
+                </span>
+              </button>
+            </h2>
+            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="faqFive" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                It depends on the medical condition. Always consult with your doctor or healthcare provider before starting any exercise program to ensure it’s safe for you.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 6 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqSix">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                <span style="font-size : 25px;">
+                    Do I need to take supplements for better results?
+                </span>
+              </button>
+            </h2>
+            <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="faqSix" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Supplements are not necessary for everyone. A well-balanced diet with protein, carbs, fats, and micronutrients is typically sufficient. Consult a nutritionist or trainer for personalized advice.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 7 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqSeven">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                <span style="font-size : 25px;">
+                    How long should I rest between workouts?
+                </span>
+              </button>
+            </h2>
+            <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="faqSeven" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Rest time varies depending on the intensity of your workouts. For intense workouts, rest between 48-72 hours between sessions targeting the same muscle groups.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 8 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqEight">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                <span style="font-size : 25px;">
+                    How do I stay motivated to exercise regularly?
+                </span>
+              </button>
+            </h2>
+            <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="faqEight" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Set realistic goals, track progress, work out with a friend, vary your routine, and reward yourself after completing milestones to stay motivated.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 9 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqNine">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
+                <span style="font-size : 25px;">
+                    Is cardio or strength training more important?
+                </span>
+              </button>
+            </h2>
+            <div id="collapseNine" class="accordion-collapse collapse" aria-labelledby="faqNine" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Both cardio and strength training have their unique benefits. A balanced routine incorporating both is optimal for overall fitness and health.
+              </div>
+            </div>
+          </div>
+      
+          <!-- FAQ 10 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqTen">
+              <button class="accordion-button collapsed bg-dark text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen">
+                <span style="font-size : 25px;">
+                    What should I eat before and after a workout?
+                </span>
+              </button>
+            </h2>
+            <div id="collapseTen" class="accordion-collapse collapse" aria-labelledby="faqTen" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Before a workout, consume a light meal with carbs and protein. After a workout, focus on protein and carbohydrates to aid muscle recovery and replenish energy.
+              </div>
+    
+            </div>
+          </div>
+    
+        </div>
+    </div>
+    <div class="container-fluid mt-5 pt-4" style="background: linear-gradient(90deg, #1c1c1c, #434343); color: #f8f9fa; border-radius: 15px; box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);">
+        <div class="row">
+          <!-- About Us Section -->
+          <div class="col-md-4 mb-4">
+            <h4 class="text-warning">About Us</h4>
+            <p>We are a team of passionate individuals dedicated to helping people achieve their fitness goals. Our mission is to provide top-quality fitness resources and support for every individual at any level.</p>
+          </div>
+      
+          <!-- Achievements Section -->
+          <div class="col-md-4 mb-4">
+            <h4 class="text-warning">Our Achievements</h4>
+            <ul>
+              <li>Successfully helped over 10,000 members reach their fitness goals.</li>
+              <li>Featured in major fitness publications for our innovative approach to training.</li>
+              <li>Partnered with top fitness brands for special offers and collaborations.</li>
+            </ul>
+          </div>
+      
+          <!-- Contact Section -->
+          <div class="col-md-4 mb-4">
+            <h4 class="text-warning">Contact Us</h4>
+            <p>If you have any questions, feel free to reach out to us!</p>
+            <ul>
+              <li><strong>Email:</strong> support@yourcompany.com</li>
+              <li><strong>Phone:</strong> +123 456 7890</li>
+              <li><strong>Address:</strong> 123 Fitness St., Your City, Country</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Optional Footer -->
+      <footer class="text-center py-4" style="background-color: #343a40; color: white;">
+        <p>&copy; 2025 Your Company. All Rights Reserved.</p>
+      </footer>  
+</body>
+</html>

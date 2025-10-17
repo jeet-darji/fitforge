@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Login & Signup</title>
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a1a1a, #333);
+            color: #fff;
+        }
+        
+        .auth-container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(255, 196, 0, 0.5);
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #f1c319;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        input, button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 10px;
+        }
+        
+        input {
+            background: #222;
+            color: #fff;
+        }
+        
+        button {
+            background-color: #f1c319;
+            color: black;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background-color: #fa9406;
+        }
+        
+        .toggle {
+            margin-top: 15px;
+            cursor: pointer;
+            color: #f1c319;
+        }
+        
+        .toggle:hover {
+            text-decoration: underline;
+        }
+        
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        
+        <h1 style="margin:100px;font: size 70px;;color:rgb(255, 196, 0);">Login & Signup</h1>
+        
+        <form id="authForm" >
+            <div id="errorMsg" class="error"></div>
+            <div id="signupFields" style="display: none;">
+                <input  type="text" id="name" placeholder="Name">
+                <input type="text" id="phone" placeholder="Phone">
+            </div>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit" id="authButton">Login</button>
+            <div class="toggle" id="toggleAuth">Don't have an account? Sign up</div>
+        </div>
+    </form>
+
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.17.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.2/firebase-auth-compat.js"></script>
+
+    <script>
+        // Firebase configuration (replace with your own)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCV9xzCXz6BLAUmonGDi8z2T2F-9qFazOo",
+            authDomain: "fit-forge-8fc7d.firebaseapp.com",
+            databaseURL: "https://fit-forge-8fc7d-default-rtdb.firebaseio.com",
+            projectId: "fit-forge-8fc7d",
+            storageBucket: "fit-forge-8fc7d.appspot.com",
+            messagingSenderId: "1029201303266",
+            appId: "1:1029201303266:web:d76e96b5e592974f17b0bb",
+            measurementId: "G-ZDZTCW2D8Y"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const database = firebase.database();
+
+        // DOM elements
+        const authForm = document.getElementById('authForm');
+        const toggleAuth = document.getElementById('toggleAuth');
+        const signupFields = document.getElementById('signupFields');
+        const errorMsg = document.getElementById('errorMsg');
+        const authButton = document.getElementById('authButton');
+        const nameInput = document.getElementById('name');
+        const phoneInput = document.getElementById('phone');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+
+        let isLogin = true;
+
+        // Toggle between login and signup
+        toggleAuth.addEventListener('click', () => {
+            isLogin = !isLogin;
+            if (isLogin) {
+                signupFields.style.display = 'none';
+                authButton.textContent = 'Login';
+                toggleAuth.textContent = "Don't have an account? Sign up";
+            } else {
+                signupFields.style.display = 'block';
+                authButton.textContent = 'Sign up';
+                toggleAuth.textContent = 'Already have an account? Login';
+            }
+            errorMsg.textContent = '';
+        });
+
+        // Form submission handler
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (isLogin) {
+                // Login
+                auth.signInWithEmailAndPassword(email, password)
+                    .then(() => {
+                        alert('Login successful!');
+                        window.location.href = 'index.html'; // Redirect to dashboard or another page
+                    })
+                    .catch((error) => {
+                        errorMsg.textContent = error.message;
+                    });
+            } else {
+                // Signup
+                const name = nameInput.value.trim();
+                const phone = phoneInput.value.trim();
+
+                if (!name || !phone) {
+                    errorMsg.textContent = 'Please fill in all fields.';
+                    return;
+                }
+
+                auth.createUserWithEmailAndPassword(email, password)
+                    .then((userCredential) => {
+                        const userId = userCredential.user.uid;
+                        // Save user details to Realtime Database
+                        return database.ref('users/' + userId).set({
+                            name: name,
+                            phone: phone,
+                            email: email,
+                            password: password,
+                            
+                        });
+                    })
+                    .then(() => {
+                        alert('Signup successful! Please login.');
+                        toggleAuth.click(); // Switch to login view
+                    })
+                    .catch((error) => {
+                        errorMsg.textContent = error.message;
+                    });
+            }
+        });
+    </script>
+</body>
+
+</html>
